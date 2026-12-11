@@ -31,6 +31,31 @@ flowchart LR
   Client --> Mouse[Windows cursor / gestures]
 ```
 
+## Measured performance
+
+The following measurements were collected on a Tinker Edge T with a 640 × 480 MJPEG USB camera and Edge TPU. Each value is the average of **two latest-frame replay runs** on recorded camera scenes, comparing libjpeg-turbo 1.5.2 with 3.2.1. Lower is better.
+
+```mermaid
+xychart-beta
+    title "Mean worker processing time (ms)"
+    x-axis ["One hand", "Two hands", "Overlap"]
+    y-axis "Milliseconds" 0 --> 50
+    bar [42.922, 43.877, 44.700]
+    bar [41.568, 41.989, 42.743]
+```
+
+First bar: decoder 1.5.2. Second bar: decoder 3.2.1. The chart shows processing on the board, **not camera-to-screen or camera-to-cursor latency**.
+
+| Scene | Mean processing, old → new | Average of run p95 values, old → new |
+|---|---:|---:|
+| One hand | 42.922 → **41.568 ms** | 68.727 → 66.038 ms |
+| Two hands | 43.877 → **41.989 ms** | 66.684 → 64.496 ms |
+| Overlapping hands | 44.700 → **42.743 ms** | 67.787 → 64.804 ms |
+
+The p95 column averages each run's p95; it is not the p95 of pooled samples. On a separate all-frame replay of 2,835 recorded frames, published coordinates, IDs and scores matched between decoder versions. On 597 recorded background frames, neither version published a hand. These checks establish output equivalence for those recordings; they do not establish general recognition accuracy or physical identity correctness. Latest-frame runs can select different frames, and performance varies with camera, lighting and workload.
+
+The dashboard also reports camera FPS, result update rate and HTTP round trip. These measurements describe different stages and should not be added together as an end-to-end latency estimate.
+
 ## Get started
 
 1. Prepare a Tinker Edge T with working Edge TPU runtime, USB camera and SSH-key access.
