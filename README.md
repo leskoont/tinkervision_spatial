@@ -56,6 +56,45 @@ The p95 column averages each run's p95; it is not the p95 of pooled samples. On 
 
 The dashboard also reports camera FPS, result update rate and HTTP round trip. These measurements describe different stages and should not be added together as an end-to-end latency estimate.
 
+### JPEG decoding by output resolution
+
+```mermaid
+xychart-beta
+    title "JPEG decode mean (ms): 1.5.2 vs 3.2.1"
+    x-axis ["480×360", "640×480", "320×240"]
+    y-axis "Milliseconds" 0 --> 10
+    bar [8.533, 9.373, 5.635]
+    bar [6.720, 6.022, 4.281]
+```
+
+First bar: 1.5.2; second: 3.2.1. Measured on 96 recorded 640 × 480 JPEGs with three repeats, using a new decoder context; file reads were excluded and allocation was included. Pixel hashes matched between versions at each corresponding output size. The output resolution is the decoded raster, not the camera mode. Faster decoding at another resolution does not by itself establish better tracking.
+
+### Landmark correction on reserved crops
+
+```mermaid
+xychart-beta
+    title "Mean landmark error on 512 reserved crops (px)"
+    x-axis ["All joints", "Fingertips"]
+    y-axis "Pixels in 224×224 crop" 0 --> 18
+    bar [13.310, 15.315]
+    bar [10.301, 13.827]
+```
+
+First bar: original landmark output; second: trained XY correction. Both were evaluated on the board on the same 512 reserved FreiHAND evaluation crops, including all positive samples. The crops use ground-truth-derived regions; this is a landmark-only measurement, not an end-to-end camera or two-hand result. At a presence threshold of 0.5, both variants missed 14 of 512 positive crops. The measured correction does not change that presence output. Source crops and model weights are not distributed here.
+
+### Crop-size experiment
+
+```mermaid
+xychart-beta
+    title "Frames with the expected number of hands"
+    x-axis ["One hand", "Two hands", "Interaction", "Background"]
+    y-axis "Frames" 0 --> 750
+    bar [710, 711, 663, 597]
+    bar [720, 722, 661, 597]
+```
+
+First bar: experimental fine-score detector with the original crop; second: the same experimental detector with a 10% larger crop. Scene lengths were 746, 746, 746 and 597 frames respectively. This candidate was **not deployed**: although aggregate counts improved in the first two scenes, it lost a visibly present edge-on hand for 10 consecutive frames and had additional losses during interaction. Frame counts are coverage indicators, not verified physical-hand identity or landmark accuracy.
+
 ## Get started
 
 1. Prepare a Tinker Edge T with working Edge TPU runtime, USB camera and SSH-key access.
