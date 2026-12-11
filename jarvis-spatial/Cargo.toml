@@ -1,0 +1,11 @@
+[package]
+name = "jarvis-spatial"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["leskoont"]
+repository = "https://github.com/leskoont/tinkervision_spatial"
+description = "Windows spatial mouse client for Tinker Vision"
+
+[lib]
+path = "src/lib.rs"
