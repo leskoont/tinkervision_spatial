@@ -1,0 +1,7 @@
+Host tinker
+    HostName tinker-ai.local
+    User mendel
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    ServerAliveInterval 15
+    ServerAliveCountMax 3

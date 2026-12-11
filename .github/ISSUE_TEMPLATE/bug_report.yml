@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a reproducible defect without private recordings or credentials.
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include software versions and camera format. Remove private data.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Checks and observations
+      description: Distinguish processing time from end-to-end latency.
