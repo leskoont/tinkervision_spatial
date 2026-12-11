@@ -1,0 +1,394 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tinker Vision · Кисти рук</title><style>:root{color-scheme:dark;--line:#2a3038;--muted:#9ca8b6;--green:#85e9b1}*{box-sizing:border-box}body{margin:0;background:#0e1115;color:#edf1f4;font:15px/1.5 system-ui,Segoe UI,sans-serif}main{max-width:1350px;margin:auto;padding:0 24px 30px}header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:17px;font-weight:700}.muted{color:var(--muted)}h1{font-size:26px;margin:28px 0 5px}p{margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;margin-top:22px}.panel{border:1px solid #303640;border-radius:12px;overflow:hidden;background:#171b21}.bar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.feed{aspect-ratio:4/3;background:#080a0c;position:relative;display:grid;place-items:center;color:var(--muted)}.feed img,.feed canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.feed img:not([src]){display:none}.feed canvas{pointer-events:none}.badge{border:1px solid #3a5142;color:#b0ebbf;padding:5px 10px;border-radius:6px;font-size:13px}.badge.off{border-color:#5c4b38;color:#ebc697}button{border:1px solid #3b434d;background:#252b33;color:#eef3f2;border-radius:8px;padding:9px 13px;font:600 14px system-ui;cursor:pointer}button.primary{background:#c9f2d5;border-color:#c9f2d5;color:#132117}.actions{display:flex;gap:8px;flex-wrap:wrap}.content{padding:16px 18px}.row{display:flex;justify-content:space-between;gap:12px;margin:12px 0;color:var(--muted)}.row b{color:#edf1f4;font-weight:600}.tip{border-top:1px solid var(--line);padding:15px 18px;color:var(--muted);font-size:13px}.control{border-top:1px solid var(--line);padding:16px 18px}.control label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}.control select{width:100%;background:#252b33;color:#edf1f4;border:1px solid #3b434d;border-radius:8px;padding:9px;font:inherit}.control button{width:100%;margin-top:10px}.control button:disabled{opacity:.5;cursor:not-allowed}.control p{font-size:13px;color:var(--muted);margin-top:9px}.hand{background:#20272e;border:1px solid #313b44;border-radius:8px;padding:10px;margin:8px 0}.hand strong{color:#a9f1c2}.hand p{color:var(--muted);font-size:13px}footer{color:#8995a3;font-size:13px;margin-top:16px}@media(max-width:850px){main{padding:0 14px 20px}.layout{grid-template-columns:1fr}.bar{flex-wrap:wrap}}html,body{height:100%;overflow:hidden}body{font-size:17px}main{max-width:none;padding:0}main>h1,main>p,main>footer{display:none}header{height:60px;padding:0 24px;background:#10161e;position:relative;z-index:20}.brand{font-size:19px}.layout{display:block;margin:0}
+.playground{position:fixed;inset:60px 0 0;border:0;border-radius:0;background:#10171e;overflow:hidden}.pg-toolbar{height:84px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 24px;background:#1a232d;border-bottom:1px solid #354150}.pg-toolbar strong{font-size:23px}.pg-toolbar p{font-size:13px;color:var(--muted)}.pg-toolbar button{font-size:15px;min-height:44px}.pg-scores{display:flex;gap:18px;font-size:13px;color:var(--muted);white-space:nowrap}.pg-scores b{font-size:22px;color:#e7f7ef;margin-left:4px}
+#pg-arena{position:absolute;inset:84px 0 42px;background:radial-gradient(#354450 1px,transparent 1px) 0 0/28px 28px,radial-gradient(ellipse at 50% 30%,#172d38,#10171e 75%);overflow:hidden}
+.pg-card{position:absolute;touch-action:none;user-select:none;cursor:grab;z-index:2;box-shadow:0 10px 35px #0005;border-radius:16px}.pg-card:not(.pg-window){width:200px;min-height:112px;padding:20px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:8px}.pg-card strong{font-size:21px}.pg-card span{font-size:14px}.pg-card.green{background:#244c3a;border:1px solid #77dbad;color:#dbffeb}.pg-card.blue{background:#234967;border:1px solid #7fc9f6;color:#e3f4ff}.pg-card.amber{background:#68522b;border:1px solid #e8c978;color:#fff0c5}.pg-card.dragging{cursor:grabbing;outline:3px solid #c9f2d5;box-shadow:0 16px 45px #0008}.pg-card:focus-visible,[data-drag-handle]:focus-visible{outline:3px solid #d1f8e0;outline-offset:3px}
+.pg-zone{position:absolute;bottom:24px;width:240px;height:140px;border:2px dashed;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:20px;gap:8px;pointer-events:none}.pg-zone small{font-size:13px}.pg-zone.green{left:24px;color:#87e7b6;border-color:#517d67;background:#79e9ae08}.pg-zone.blue{right:24px;color:#90d1ff;border-color:#4c728e;background:#7ac8ff08}
+.pg-window{width:360px;max-width:calc(100vw - 24px);background:#202b36;border:1px solid #526170;cursor:default;overflow:hidden}.pg-window-title{padding:15px 18px;border-bottom:1px solid #526170;background:#2d3b49;display:flex;justify-content:space-between;cursor:grab;font-weight:700;touch-action:none}.pg-window-title span{font-size:16px}.pg-window-body{padding:16px}.pg-window-body p{font-size:14px}.pg-targets{display:flex;align-items:center;justify-content:space-around;min-height:102px;margin:10px 0}.pg-target{border-radius:50%;padding:0;color:#b6f5cf;border-color:#538765;background:#20372a;flex-shrink:0}.pg-target:hover,.pg-target:focus-visible{outline:3px solid #d2fce0;outline-offset:4px}.pg-target.large{width:76px;height:76px;font-size:30px}.pg-target.medium{width:52px;height:52px;font-size:22px}.pg-target.small{width:34px;height:34px;font-size:15px}.pg-buttons{display:flex;gap:10px}.pg-buttons button{flex:1;font-size:14px;min-height:48px}.pg-buttons [aria-pressed=true]{background:#254d37;border-color:#79e9ae}
+.pg-slider-label{display:flex;justify-content:space-between;font-size:16px}.pg-slider-label output{color:#85e9b1}#pg-range{width:100%;height:40px;accent-color:#85e9b1;cursor:pointer}.pg-scroll-label{display:flex;justify-content:space-between;font-size:14px;margin:6px 0 10px}#pg-scroll{height:130px;overflow:auto;overscroll-behavior:contain;border:1px solid #526170;border-radius:8px;background:#151e27;padding:8px 12px;user-select:text}#pg-scroll p{font-size:14px;padding:10px 0;border-bottom:1px solid #354150;color:#b0bcc8}
+.pg-bottom{position:absolute;bottom:0;left:0;right:0;height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;border-top:1px solid #354150;background:#18212b;font-size:13px}.pg-bottom p{color:#c0f4d6}.pg-bottom>span{color:var(--muted)}
+#pg-control-dock{position:fixed;right:20px;top:154px;width:320px;max-width:calc(100vw - 32px);max-height:calc(100vh - 176px);overflow:auto;z-index:10000;filter:drop-shadow(0 14px 35px #0009)}#pg-control-dock[hidden]{display:none}#pg-control-dock>.panel{margin-bottom:12px;background:#1c2530}#pg-control-dock .feed{aspect-ratio:4/3}#pg-control-dock .bar{padding:12px;flex-wrap:wrap}#pg-control-dock .content{padding:12px}#pg-control-dock .tip{font-size:12px}#pg-control-dock button{min-height:44px}#pg-controls[aria-expanded=true]{background:#365841;border-color:#8bd6a5}
+@media(max-width:1100px){.pg-toolbar{gap:10px;padding:10px 14px}.pg-scores{gap:10px}.pg-toolbar button{font-size:13px;padding:8px}.pg-toolbar strong{font-size:20px}}
+@media(max-width:800px){header{height:48px;padding:0 12px}.brand{font-size:15px}.playground{inset:48px 0 0}.pg-toolbar{height:116px;flex-wrap:wrap;align-content:center}.pg-toolbar>div:first-child{flex:1}.pg-toolbar .actions{width:100%}.pg-toolbar .actions button{flex:1}.pg-toolbar p{display:none}#pg-arena{top:116px}.pg-card:not(.pg-window){width:150px;min-height:90px;padding:12px}.pg-card strong{font-size:17px}.pg-card span{font-size:12px}.pg-window{width:300px}.pg-zone{width:165px;height:110px;bottom:16px}.pg-zone.green{left:12px}.pg-zone.blue{right:12px}.pg-zone small{font-size:11px}.pg-bottom{padding:0 12px}.pg-bottom>span{display:none}#pg-control-dock{top:174px;max-height:calc(100vh - 194px)}}
+
+.cursor-settings>strong{display:block;margin-bottom:8px}.cursor-settings>label{margin-top:14px}.cursor-settings output{float:right;color:#b6f5cf}.cursor-settings input[type=range]{width:100%;height:30px;accent-color:#85e9b1}.cursor-settings .cs-check{display:flex;align-items:center;gap:8px;font-size:14px}.cs-check input{width:18px;height:18px}.cursor-settings details{margin-top:14px}.cursor-settings summary{cursor:pointer;font-size:14px}.cs-bounds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.cs-bounds label{font-size:12px}.cs-bounds input{box-sizing:border-box;width:100%;padding:8px;border:1px solid #536170;background:#17212a;border-radius:6px;color:white;font:inherit}.cursor-settings button[hidden]{display:none}.cursor-settings #cs-status{color:#c5eed4}
+
+.gesture-trainer{width:340px}.gt-header,.gt-footer,.gt-controls{display:flex;justify-content:space-between;align-items:center;gap:8px}.gt-header strong{font-size:16px}.gt-header b{color:#9bf1bf;font-size:21px}.gt-meter,.gt-hold{height:12px;overflow:hidden;border-radius:8px;background:#101820;margin:8px 0}.gt-meter>div,.gt-hold>div{height:100%;width:0;background:#80e8ad;transition:width 80ms linear}.gt-hold{height:7px}.gt-hold>div{background:#facd72}.gt-hold-label{font-size:12px;margin-top:12px;color:#c2cbd4}.gt-controls{margin:14px 0;font-size:12px}.gt-controls input{width:54px;padding:7px;color:#eef3f2;background:#141e27;border:1px solid #526170;border-radius:6px}.gt-footer button{min-height:38px}.gt-note{font-size:11px!important;line-height:1.35;margin-top:10px;color:#a9b4bf}
+
+</style></head><body><main><header><span class="brand">Tinker Vision <span class="muted">/ пространственная мышь</span></span><span id="status" class="badge off">Подключение</span></header><h1>Камера и кисти рук</h1><p class="muted">Захват и распознавание выполняются на плате. Управление мышью включается отдельно.</p><div class="layout"><section class="panel"><div class="bar"><span>USB-камера · 640 × 480</span><div class="actions"><button id="hands-toggle">Скрыть кисти</button><button class="primary" id="toggle">Остановить</button></div></div><div class="feed"><div id="placeholder">Подключаем камеру…</div><img id="stream" alt="Изображение USB-камеры"><canvas id="overlay" width="640" height="480" aria-label="Ключевые точки кистей"></canvas></div></section><section class="panel playground" aria-labelledby="pg-title">
+ <div class="pg-toolbar"><div><strong id="pg-title">Рабочий стол</strong><p>Перемещай объекты по всему экрану</p></div>
+  <div class="pg-scores"><span>Щелчки <b id="pg-clicks">0</b></span><span>Двойные <b id="pg-doubles">0</b></span><span>Переносы <b id="pg-drops">0</b></span></div>
+  <div class="actions"><button id="pg-controls" type="button" aria-expanded="false">Камера и управление</button><button id="pg-fullscreen" type="button">На весь экран</button><button id="pg-reset" type="button">Сбросить</button></div>
+ </div>
+ <div id="pg-arena" aria-label="Рабочий стол для свободного перемещения объектов">
+  <div id="pg-zone-green" class="pg-zone green">Зелёная зона<br><small>Перетащи сюда заметку</small></div><div id="pg-zone-blue" class="pg-zone blue">Синяя зона<br><small>Перетащи сюда карточку</small></div>
+  <button type="button" class="pg-card green" data-x=".03" data-y=".08" data-target="pg-zone-green" aria-label="Зелёная заметка: перетащить"><strong>Заметка</strong><span>Возьми и перенеси</span></button>
+  <button type="button" class="pg-card blue" data-x=".28" data-y=".12" data-target="pg-zone-blue" aria-label="Синяя карточка: перетащить"><strong>Карточка</strong><span>В любой угол экрана</span></button>
+  <button type="button" class="pg-card amber" data-x=".55" data-y=".6" aria-label="Жёлтый блок: перетащить"><strong>Свободный блок</strong><span>Можно оставить где угодно</span></button>
+  <section class="pg-card pg-window" data-x=".58" data-y=".06" tabindex="0" aria-label="Окно с кнопками: перетащить за заголовок">
+   <div class="pg-window-title" data-drag-handle tabindex="0" role="button" aria-label="Переместить окно с кнопками"><span>Окно с кнопками</span><span aria-hidden="true">⠿</span></div>
+   <div class="pg-window-body"><p class="muted">Три размера цели. Проверь точность.</p><div class="pg-targets"><button type="button" class="pg-target large" data-pg-click="большая цель" aria-label="Большая цель">●</button><button type="button" class="pg-target medium" data-pg-click="средняя цель" aria-label="Средняя цель">●</button><button type="button" class="pg-target small" data-pg-click="маленькая цель" aria-label="Маленькая цель">●</button></div><div class="pg-buttons"><button id="pg-double" type="button">Двойной щелчок</button><button id="pg-switch" type="button" aria-pressed="false">Выключено</button></div></div>
+  </section>
+  <section class="pg-card pg-window" data-x=".12" data-y=".68" tabindex="0" aria-label="Окно с ползунком: перетащить за заголовок">
+   <div class="pg-window-title" data-drag-handle tabindex="0" role="button" aria-label="Переместить окно с ползунком"><span>Ползунок и прокрутка</span><span aria-hidden="true">⠿</span></div>
+   <div class="pg-window-body"><label class="pg-slider-label" for="pg-range">Значение <output id="pg-range-value" for="pg-range">50</output></label><input id="pg-range" type="range" min="0" max="100" value="50"><div class="pg-scroll-label">Прокрутка <b id="pg-scroll-value">0%</b></div><div id="pg-scroll" tabindex="0" aria-label="Тест прокрутки"></div></div>
+  </section>
+<section class="pg-card pg-window gesture-trainer" data-x=".78" data-y=".65" tabindex="0" aria-label="Тренажёр щипка: перетащить за заголовок">
+ <div class="pg-window-title" data-drag-handle tabindex="0" role="button" aria-label="Переместить тренажёр щипка"><span>Тренажёр щипка</span><span aria-hidden="true">⠿</span></div>
+ <div class="pg-window-body">
+  <div class="gt-header"><strong id="gt-state">Ожидание руки</strong><b id="gt-value">—</b></div>
+  <div class="gt-meter" aria-hidden="true"><div id="gt-bar"></div></div>
+  <p id="gt-detail" class="muted">Покажи ведущую кисть</p>
+  <div class="gt-hold-label">Удержание до переноса</div><div class="gt-hold" aria-hidden="true"><div id="gt-hold"></div></div>
+  <div class="gt-controls"><label>Нажатие ≥ <input id="gt-on" type="number" min="1" max="100" value="75"> %</label><label>Отпускание ≤ <input id="gt-off" type="number" min="0" max="99" value="45"> %</label></div>
+  <div class="gt-footer"><span>Щипки: <b id="gt-count">0</b></span><button id="gt-reset" type="button">Сбросить</button></div>
+  <p class="gt-note">Это тренировка по данным модели, не состояние системной кнопки. Пороги здесь меняют только индикатор.</p>
+ </div>
+</section>
+ </div>
+ <div class="pg-bottom"><p id="pg-status" role="status" aria-live="polite"></p><span>Удерживай щипок для переноса · Esc — отмена</span></div>
+</section>
+<aside class="panel"><div class="bar"><strong>Распознавание рук</strong><span id="hand-status" class="muted">Ожидание</span></div><div class="content"><div class="row"><span>Найдено кистей</span><b id="count">0</b></div><div class="row"><span>Инференс на плате</span><b id="latency">—</b></div><div class="row"><span>Устройство</span><b>Edge TPU + CPU</b></div><div class="row"><span>Обновления точек</span><b id="result-rate">—</b></div><div class="row"><span>Возраст результата ≤</span><b id="result-age">—</b></div><div class="row"><span>HTTP туда-обратно</span><b id="http-rtt">—</b></div><div id="hands-list"></div><p id="hand-empty" class="muted">Покажите руки камере.</p></div><div class="control"><label for="leading">Ведущая кисть</label><select id="leading"><option value="left">Левая по распознаванию</option><option value="right">Правая по распознаванию</option></select><button id="mouse-toggle" class="primary" disabled>Включить управление мышью</button><p id="mouse-status" aria-live="polite">Подключаем клиент Windows…</p></div><div class="control cursor-settings">
+ <strong>Настройка курсора</strong><p>Применение отключит управление. Включите его снова после проверки.</p>
+ <label for="cs-softness">Плавность <output id="cs-softness-value">75%</output></label><input id="cs-softness" type="range" min="0" max="95" value="75"><p>Выше — спокойнее, ниже — быстрее отклик.</p>
+ <label for="cs-drag">Удержание до перетаскивания <output id="cs-drag-value">700 мс</output></label><input id="cs-drag" type="range" min="150" max="2000" step="50" value="700">
+ <label for="cs-pinch-on">Щипок: нажатие <output id="cs-pinch-on-value">75%</output></label><input id="cs-pinch-on" type="range" min="10" max="100" value="75">
+ <label for="cs-pinch-off">Щипок: отпускание <output id="cs-pinch-off-value">45%</output></label><input id="cs-pinch-off" type="range" min="0" max="90" value="45"><p>Разница между порогами — не менее 10%. Настройте сначала в тренажёре.</p>
+ <label for="cs-timeout">Отключение без свежих данных <output id="cs-timeout-value">500 мс</output></label><input id="cs-timeout" type="range" min="200" max="2000" step="50" value="500"><p>При превышении срока кнопка отпускается, управление нужно включить заново.</p>
+ <label class="cs-check"><input id="cs-mirror" type="checkbox" checked> Зеркальное движение</label>
+ <details><summary>Рабочая область камеры</summary><p>Это координаты центра ладони в кадре, от 0 до 1.</p><div class="cs-bounds"><label>Лево<input id="cs-left" type="number" min="0" max="1" step=".01" value=".1"></label><label>Верх<input id="cs-top" type="number" min="0" max="1" step=".01" value=".1"></label><label>Право<input id="cs-right" type="number" min="0" max="1" step=".01" value=".9"></label><label>Низ<input id="cs-bottom" type="number" min="0" max="1" step=".01" value=".9"></label></div></details>
+ <label class="cs-check"><input id="cs-show-bounds" type="checkbox"> Показать границы на камере</label>
+ <button id="cs-calibrate" type="button">Собрать область за 8 секунд</button><button id="cs-cancel" type="button" hidden>Отменить сбор</button>
+ <p>Проведите ладонью по краям удобной области: влево, вправо, вверх и вниз. Затем нажмите «Применить».</p>
+ <button id="cs-apply" type="button" class="primary">Применить настройки</button><button id="cs-default" type="button">Стандартные значения</button>
+ <p id="cs-status" role="status" aria-live="polite">Ожидание настроек платы…</p>
+</div>
+<div class="tip">Зелёные линии показывают ключевые точки. Сила сближения большого и указательного пальцев отображается справа. Модель может ошибаться в определении стороны руки.</div></aside></div><footer>Видео не записывается. Сервис камеры не запускает модель; она работает отдельно и только по запросу.</footer></main><script>
+function calibrateLittle(points) {
+  const [x,y]=points[20], [bx,by]=points[19], [rx,ry]=points[16];
+  const u=(x-bx)*640, v=(y-by)*480;
+  const cross=-v*(rx-x)*640+u*(ry-y)*480;
+  const len=Math.hypot(u,v);
+  // Fade the correction as the projected fingers overlap or become edge-on.
+  if (len<2) return points;
+  const lateral=Math.max(-1,Math.min(1,cross/(len*len)));
+  const next=points.slice();
+  next[20]=[x+(-0.16*u+0.415*v*lateral)/640,y+(-0.16*v-0.415*u*lateral)/480];
+  return next;
+}
+// Display-only adaptive filtering. Raw observations remain authoritative for control.
+class LandmarkFilter {
+  constructor() { this.tracks = new Map(); }
+  reset() { this.tracks.clear(); }
+  update(hands, time) {
+    const counts = new Map();
+    for (const h of hands) counts.set(h.side, (counts.get(h.side) || 0) + 1);
+    const active = new Set();
+    const result = hands.map(h => {
+      const points = Array.isArray(h.landmarks) && h.landmarks.length===21 ? (h.landmark_model==="mediapipe_int8_224" ? h.landmarks : calibrateLittle(h.landmarks)) : h.landmarks; h={...h,landmarks:points};
+      if (counts.get(h.side) !== 1 || !Array.isArray(points) || points.length !== 21) {
+        this.tracks.delete(h.side); return h;
+      }
+      active.add(h.side);
+      const input = points.flat();
+      let state = this.tracks.get(h.side);
+      const gap = state ? time - state.time : Infinity;
+      const jump = state ? Math.hypot(input[0] - state.raw[0], input[1] - state.raw[1]) : Infinity;
+      if (!state || state.model !== h.landmark_model || (h.track_id !== undefined && state.trackId !== h.track_id) || gap <= 0 || gap > 0.25 || jump > 0.18) {
+        state = { model: h.landmark_model, trackId: h.track_id, time, raw: input.slice(), value: input.slice(), derivative: input.map(() => 0) };
+        this.tracks.set(h.side, state); return h;
+      }
+      // Estimate in-plane palm motion in image pixels (the frame is 4:3).
+      // Transport the previous filtered skeleton before smoothing finger flexion.
+      const anchors = [0, 5, 9, 13, 17];
+      const center = values => anchors.reduce(([x, y], j) =>
+        [x + values[2*j]*640/5, y + values[2*j+1]*480/5], [0, 0]);
+      const oldCenter = center(state.value), newCenter = center(input);
+      let dot = 0, cross = 0, energy = 0;
+      for (const j of anchors) {
+        const x = state.value[2*j]*640-oldCenter[0], y = state.value[2*j+1]*480-oldCenter[1];
+        const u = input[2*j]*640-newCenter[0], v = input[2*j+1]*480-newCenter[1];
+        dot += x*u + y*v; cross += x*v - y*u; energy += x*x + y*y;
+      }
+      const angle = Math.atan2(cross, dot);
+      const dx = newCenter[0]-oldCenter[0], dy = newCenter[1]-oldCenter[1];
+      const displacement = Math.hypot(dx, dy, angle*Math.sqrt(energy/5));
+      if (energy > 100 && Math.abs(angle) < Math.PI/3) {
+        const weight = Math.min(0.9, Math.max(0, (displacement-4)/8));
+        const cos = Math.cos(angle*weight), sin = Math.sin(angle*weight);
+        for (let j=0; j<21; j++) {
+          const x=state.value[2*j]*640-oldCenter[0], y=state.value[2*j+1]*480-oldCenter[1];
+          state.value[2*j]=(oldCenter[0]+dx*weight+cos*x-sin*y)/640;
+          state.value[2*j+1]=(oldCenter[1]+dy*weight+sin*x+cos*y)/480;
+        }
+      }
+      const alpha = cutoff => 1 / (1 + 1 / (2 * Math.PI * cutoff * gap));
+      const da = alpha(1);
+      for (let i = 0; i < input.length; i++) {
+        const velocity = (input[i] - state.raw[i]) / gap;
+        state.derivative[i] += da * (velocity - state.derivative[i]);
+        const a = alpha(1.2 + 15 * Math.abs(state.derivative[i]));
+        state.value[i] += a * (input[i] - state.value[i]);
+      }
+      state.raw = input.slice(); state.time = time;
+      return { ...h, landmarks: points.map((_, i) => state.value.slice(i * 2, i * 2 + 2)) };
+    });
+    for (const key of this.tracks.keys()) if (!active.has(key)) this.tracks.delete(key);
+    return result;
+  }
+}
+
+const landmarkFilter=new LandmarkFilter();
+
+const $=id=>document.getElementById(id),img=$('stream'),canvas=$('overlay'),ctx=canvas.getContext('2d');let running=true,showHands=true,localActive=false,controlBusy=false,controlState=null;const owner=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');const edges=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];let viewGeneration=0;function next(){if(running&&!showHands)img.src='/frame.jpg?'+Date.now()}function start(){viewGeneration++;running=true;$('toggle').textContent='Остановить';$('placeholder').textContent='Подключаем камеру…';next()}function stop(){viewGeneration++;landmarkFilter.reset();if(localActive)sendControl('disarm');running=false;img.removeAttribute('src');ctx.clearRect(0,0,640,480);$('toggle').textContent='Запустить';$('placeholder').textContent='Трансляция остановлена';$('placeholder').style.display='block';$('hand-status').textContent='Пауза';$('count').textContent='0';$('latency').textContent='—';$('hands-list').replaceChildren();$('hand-empty').hidden=false;$('hand-empty').textContent='Трансляция остановлена.'}$('toggle').onclick=()=>running?stop():start();$('hands-toggle').onclick=()=>{viewGeneration++;if(showHands&&localActive)sendControl('disarm');showHands=!showHands;$('hands-toggle').textContent=showHands?'Скрыть кисти':'Показать кисти';if(!showHands){next();ctx.clearRect(0,0,640,480);$('hand-status').textContent='Выключено';$('count').textContent='0';$('latency').textContent='—';$('hands-list').replaceChildren();$('hand-empty').hidden=false;$('hand-empty').textContent='Визуализация отключена.'}};img.onload=()=>{if(running){$('placeholder').style.display='none';if(!showHands)setTimeout(next,0)}};img.onerror=()=>{if(running)setTimeout(next,400)};async function updateCamera(){try{let r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)throw Error();let s=await r.json(),live=running&&s.camera==='live';$('status').classList.toggle('off',!live);$('status').textContent=live?'Камера работает':running?(s.camera==='error'?'Камера недоступна':'Подключение'):'Пауза';if(running&&!live){$('placeholder').style.display='block';$('placeholder').textContent=s.camera==='error'?'Камера недоступна. Проверьте USB.':'Подключаем камеру…'}}catch(e){$('status').textContent='Нет связи';$('status').classList.add('off')}}async function sendControl(action,extra={}){try{let r=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,owner,...extra})});let data=await r.json();if(!r.ok)throw Error(data.error||'Ошибка');controlState=data.control;if(action==='arm')localActive=true;if(action==='disarm'||action==='side')localActive=false;renderControl();return true}catch(e){if(action==='heartbeat')localActive=false;$('mouse-status').textContent=action==='arm'?'Не удалось включить. Проверьте клиент Windows.':'Связь с клиентом потеряна.';return false}}
+function renderControl(){if(!controlState)return;const c=controlState;const live=running&&showHands&&c.client_connected;const handVisible=latestHands.some(h=>h.side===c.leading);$('leading').value=c.leading;$('leading').disabled=!!c.requested;$('mouse-toggle').disabled=controlBusy||!live||(!c.requested&&!handVisible);$('mouse-toggle').textContent=c.requested?'Выключить управление мышью':'Включить управление мышью';if(!c.requested)localActive=false;const acknowledged=c.client_generation===c.generation;$('mouse-status').textContent=!c.client_connected?'Запустите клиент Windows на этом компьютере.':!running||!showHands?'Включите камеру и отображение кистей.':c.requested?(acknowledged&&c.client_state==='enabled'?'Управление включено. Esc — остановка.':acknowledged&&c.client_state==='dry-run'?'Тестовый режим: курсор не двигается.':'Отправляем команду клиенту…'):c.client_state==='lost'?'Рука потеряна; управление отключено.':!handVisible?'Покажите выбранную руку целиком.':'Управление выключено. Разожмите пальцы перед включением.'}
+let latestHands=[];$('mouse-toggle').onclick=async()=>{if(!controlState)return;controlBusy=true;renderControl();await sendControl(controlState.requested?'disarm':'arm');controlBusy=false;renderControl()};$('leading').onchange=()=>sendControl('side',{leading:$('leading').value});setInterval(()=>{if(localActive)sendControl('heartbeat')},900);window.addEventListener('pagehide',()=>{if(localActive)navigator.sendBeacon('/api/control',new Blob([JSON.stringify({action:'disarm',owner})],{type:'application/json'}))});
+let lastDrawSequence=null,resultArrivals=[];
+let handFrameURL=null;
+async function loadHandFrame(result,generation=viewGeneration){
+  if(!Number.isFinite(result.captured_at))throw Error('Missing capture time');
+  let jpeg;
+  if(result.frame_blob instanceof Blob){
+    jpeg=result.frame_blob;
+  }else if(typeof result.frame_jpeg==='string'){
+    const bytes=Uint8Array.from(atob(result.frame_jpeg),c=>c.charCodeAt(0));
+    jpeg=new Blob([bytes],{type:'image/jpeg'});
+  }else{
+    const response=await fetch('/frame.jpg?at='+encodeURIComponent(result.captured_at),
+      {cache:'no-store',signal:AbortSignal.timeout(3000)});
+    if(!response.ok)throw Error('Captured frame unavailable');
+    const stamp=Number(response.headers.get('X-Captured-Monotonic'));
+    if(Math.abs(stamp-result.captured_at)>0.000001)throw Error('Frame timestamp mismatch');
+    jpeg=await response.blob();
+  }
+  const url=URL.createObjectURL(jpeg);
+  try{
+    const decoded=new Image();decoded.src=url;await decoded.decode();
+    if(!running||!showHands||generation!==viewGeneration)return;
+    img.src=url;await img.decode();
+    if(handFrameURL)URL.revokeObjectURL(handFrameURL);
+    handFrameURL=url;
+  }finally{
+    if(handFrameURL!==url)URL.revokeObjectURL(url);
+  }
+}
+let lastWaitingFrame=0;
+async function loadWaitingFrame(){
+  const generation=viewGeneration;
+  const now=performance.now();
+  if(now-lastWaitingFrame<100)return;
+  lastWaitingFrame=now;
+  const response=await fetch('/frame.jpg?waiting='+now,
+    {cache:'no-store',signal:AbortSignal.timeout(3000)});
+  if(!response.ok)return;
+  const captured=Number(response.headers.get('X-Captured-Monotonic'));
+  ctx.clearRect(0,0,640,480);
+  await loadHandFrame({captured_at:captured,frame_blob:await response.blob()},generation);
+}
+async function updateHands(){const generation=viewGeneration;if(!showHands||!running){landmarkFilter.reset();latestHands=[];renderControl();return}try{const requestStart=performance.now();let r=await fetch('/api/hands?image=1&after_sequence='+encodeURIComponent(lastDrawSequence??-1),{cache:'no-store',signal:AbortSignal.timeout(3000)});if(!r.ok)throw Error();let s=await r.json();if(!showHands||!running||generation!==viewGeneration)return;const received=performance.now(),rtt=received-requestStart;controlState=s.control;renderControl();$('http-rtt').textContent=Math.round(rtt)+' мс';$('result-age').textContent=s.fresh?Math.round(s.age_ms+rtt)+' мс':'—';if(!s.fresh){landmarkFilter.reset();latestHands=[];resultArrivals=[];$('result-rate').textContent='—';await loadWaitingFrame();if(!running||!showHands||generation!==viewGeneration)return;}if(s.sequence===lastDrawSequence&&s.fresh)return;if(s.fresh){await loadHandFrame(s);if(!running||!showHands||generation!==viewGeneration)return;$('result-age').textContent=Math.round(s.age_ms+performance.now()-requestStart)+' мс';lastDrawSequence=s.sequence;resultArrivals.push(received);resultArrivals=resultArrivals.filter(t=>received-t<1000);$('result-rate').textContent=resultArrivals.length+' /с'}ctx.clearRect(0,0,640,480);window.drawCalibrationBounds?.(ctx);const hands=s.fresh?s.hands:[];latestHands=hands;controlState=s.control;renderControl();$('hand-status').textContent=s.fresh?'Работает':'Запуск модели';$('count').textContent=hands.length;$('latency').textContent=s.fresh?Math.round(s.elapsed_ms)+' мс':'—';$('hand-empty').hidden=hands.length>0;$('hand-empty').textContent=s.fresh?'Покажите руки камере.':'Загружаем модель…';$('hands-list').replaceChildren(...hands.map(h=>{const box=document.createElement('div');box.className='hand';const title=document.createElement('strong');title.textContent=h.side==='left'?'Левая кисть':'Правая кисть';const text=document.createElement('p');text.textContent='Сближение: '+Math.round(h.pinch*100)+'% · X '+h.x.toFixed(2)+' / Y '+h.y.toFixed(2);box.append(title,text);return box}));for(const h of landmarkFilter.update(hands,Number.isFinite(s.captured_at)?s.captured_at:received/1000)){const points=h.landmarks;if(!Array.isArray(points)||points.length!==21)continue;ctx.strokeStyle=h.side==='left'?'#79e9ae':'#7ac8ff';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=3;ctx.beginPath();for(const [a,b] of edges){ctx.moveTo(points[a][0]*640,points[a][1]*480);ctx.lineTo(points[b][0]*640,points[b][1]*480)}ctx.stroke();for(const [x,y] of points){ctx.beginPath();ctx.arc(x*640,y*480,4,0,Math.PI*2);ctx.fill()}const a=points[4],b=points[8];ctx.strokeStyle=h.pinch>=0.75?'#ffd46a':'#eef6f1';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(a[0]*640,a[1]*480);ctx.lineTo(b[0]*640,b[1]*480);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();const palm=[0,5,9,13,17].reduce((s,i)=>[s[0]+points[i][0]/5,s[1]+points[i][1]/5],[0,0]);ctx.arc(palm[0]*640,palm[1]*480,10,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(palm[0]*640-5,palm[1]*480);ctx.lineTo(palm[0]*640+5,palm[1]*480);ctx.moveTo(palm[0]*640,palm[1]*480-5);ctx.lineTo(palm[0]*640,palm[1]*480+5);ctx.stroke()}}catch(e){if(generation!==viewGeneration)return;latestHands=[];renderControl();landmarkFilter.reset();ctx.clearRect(0,0,640,480);$('hand-status').textContent='Нет связи';$('count').textContent='0';$('latency').textContent='—'}}async function pollHands(){try{await updateHands()}finally{setTimeout(pollHands,10)}}start();updateCamera();pollHands();setInterval(updateCamera,1000);
+</script><script>
+// Local-only input playground: no model calls or system input generation.
+(() => {
+  const el = id => document.getElementById(id);
+  const arena = el('pg-arena');
+  const cards = [...arena.querySelectorAll('.pg-card')];
+  let drag = null, clicks = 0, doubles = 0, drops = 0, topLayer = 10;
+  const dock=document.createElement('div');dock.id='pg-control-dock';dock.hidden=true;
+  const layout=document.querySelector('.layout');for(const panel of [...layout.children])if(!panel.classList.contains('playground'))dock.append(panel);document.body.append(dock);
+  el('pg-controls').onclick=()=>{dock.hidden=!dock.hidden;el('pg-controls').setAttribute('aria-expanded',String(!dock.hidden));};
+  el('pg-fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){status('Полный экран недоступен. Нажми F11.');}};
+  document.addEventListener('fullscreenchange',()=>{el('pg-fullscreen').textContent=document.fullscreenElement?'Выйти из полного экрана':'На весь экран';});
+  const status = text => { el('pg-status').textContent = text; };
+  const counters = () => {
+    el('pg-clicks').textContent = clicks;
+    el('pg-doubles').textContent = doubles;
+    el('pg-drops').textContent = drops;
+  };
+  function place(card, x, y) {
+    card.style.left = Math.max(0, Math.min(x, arena.clientWidth - card.offsetWidth)) + 'px';
+    card.style.top = Math.max(0, Math.min(y, arena.clientHeight - card.offsetHeight)) + 'px';
+  }
+  function cancelDrag() {
+    if (!drag) return;
+    const old = drag; drag = null;
+    place(old.card, old.startX, old.startY);
+    old.card.classList.remove('dragging');
+    if (old.card.hasPointerCapture(old.id)) old.card.releasePointerCapture(old.id);
+    status('Перетаскивание отменено.');
+  }
+  function checkDrop(card) {
+    drops++;counters();
+    if(!card.dataset.target){status('Объект перемещён.');return}
+    const a = card.getBoundingClientRect();
+    const target = el(card.dataset.target), b = target.getBoundingClientRect();
+    const x = a.left + a.width / 2, y = a.top + a.height / 2;
+    if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) {
+      const r = arena.getBoundingClientRect();
+      place(card, b.left - r.left - arena.clientLeft + (b.width - a.width) / 2,
+        b.top - r.top - arena.clientTop + (b.height - a.height) / 2);
+      status('Попадание в зону!');
+    } else status('Карточка отпущена. Перенесите её в зону того же цвета.');
+  }
+  for (const card of cards) {
+    card.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || drag || (card.classList.contains('pg-window') && !e.target.closest('[data-drag-handle]'))) return;
+      card.style.zIndex=String(++topLayer);
+      e.preventDefault(); card.focus({preventScroll:true});
+      drag = {card, id:e.pointerId, x:e.clientX, y:e.clientY,
+        startX:card.offsetLeft, startY:card.offsetTop};
+      card.setPointerCapture(e.pointerId); card.classList.add('dragging');
+      status('Удерживайте щипок и перемещайте карточку.');
+    });
+    card.addEventListener('pointermove', e => {
+      if (!drag || drag.card !== card || drag.id !== e.pointerId) return;
+      place(card, drag.startX + e.clientX - drag.x, drag.startY + e.clientY - drag.y);
+    });
+    card.addEventListener('pointerup', e => {
+      if (!drag || drag.card !== card || drag.id !== e.pointerId) return;
+      drag = null; card.classList.remove('dragging');
+      if (card.hasPointerCapture(e.pointerId)) card.releasePointerCapture(e.pointerId);
+      checkDrop(card);
+    });
+    card.addEventListener('pointercancel', cancelDrag);
+    card.addEventListener('lostpointercapture', () => { if (drag?.card === card) cancelDrag(); });
+    card.addEventListener('keydown', e => {
+      if(e.target!==card && !e.target.hasAttribute('data-drag-handle'))return;
+      const moves = {ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]};
+      if (moves[e.key]) { e.preventDefault(); const [x,y]=moves[e.key]; place(card,card.offsetLeft+x,card.offsetTop+y); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); checkDrop(card); }
+    });
+  }
+  for (const button of document.querySelectorAll('[data-pg-click]')) button.onclick = () => {
+    clicks++; counters(); status('Щелчок: '+button.dataset.pgClick+'.');
+    button.animate([{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:140});
+  };
+  el('pg-double').ondblclick = () => { doubles++; counters(); status('Двойной щелчок засчитан.'); };
+  el('pg-switch').onclick = () => {
+    const button=el('pg-switch'), active=button.getAttribute('aria-pressed')!=='true';
+    button.setAttribute('aria-pressed',String(active));button.textContent=active?'Включено':'Выключено';
+    status(active?'Переключатель включён.':'Переключатель выключен.');
+  };
+  el('pg-range').oninput = () => { el('pg-range-value').value=el('pg-range').value; };
+  el('pg-scroll').onscroll = () => {
+    const box=el('pg-scroll'), max=box.scrollHeight-box.clientHeight;
+    el('pg-scroll-value').textContent=(max>0?Math.round(box.scrollTop/max*100):0)+'%';
+  };
+  for (let i=1;i<=24;i++) {
+    const row=document.createElement('p');row.textContent=String(i).padStart(2,'0')+' · '+
+      ['Наведи курсор на эту область','Прокрути второй рукой или колёсиком','Проверь медленную прокрутку','Можно вернуться к началу'][i%4];
+    el('pg-scroll').append(row);
+  }
+  el('pg-reset').onclick = () => {
+    cancelDrag();clicks=doubles=drops=0;counters();
+    cards.forEach(card=>{place(card,(arena.clientWidth-card.offsetWidth)*Number(card.dataset.x),(arena.clientHeight-card.offsetHeight)*Number(card.dataset.y));card.style.zIndex='2';});topLayer=10;
+    el('pg-range').value=50;el('pg-range-value').value='50';el('pg-scroll').scrollTop=0;el('pg-scroll-value').textContent='0%';
+    el('pg-switch').setAttribute('aria-pressed','false');el('pg-switch').textContent='Выключено';
+    status('Площадка сброшена. Можно начинать.');
+  };
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')cancelDrag();});
+  window.addEventListener('blur',cancelDrag);
+  window.addEventListener('resize',()=>{cancelDrag();for(const card of cards)place(card,card.offsetLeft,card.offsetTop);});
+  el('pg-reset').click();
+})();
+
+</script><script>
+(() => {
+  const $s=id=>document.getElementById('cs-'+id);
+  const defaults={left:.1,top:.1,right:.9,bottom:.9,smoothing:.25,mirror:true,drag_delay_ms:700,pinch_on:.75,pinch_off:.45,timeout_ms:500};
+  let dirty=false,loaded=false,busy=false,calibration=null,lastServer='',awaiting=null;
+  const message=text=>{$s('status').textContent=text;};
+  function read() {return {
+    left:Number($s('left').value),top:Number($s('top').value),right:Number($s('right').value),bottom:Number($s('bottom').value),
+    smoothing:1-Number($s('softness').value)/100,mirror:$s('mirror').checked,drag_delay_ms:Number($s('drag').value),pinch_on:Number($s('pinch-on').value)/100,pinch_off:Number($s('pinch-off').value)/100,timeout_ms:Number($s('timeout').value)
+  };}
+  function valid(s) {
+    return [s.left,s.top,s.right,s.bottom].every(n=>Number.isFinite(n)&&n>=0&&n<=1)&&s.right-s.left>=.15&&s.bottom-s.top>=.15&&Number.isInteger(s.timeout_ms)&&s.timeout_ms>=200&&s.timeout_ms<=2000&&s.smoothing>=.05&&s.smoothing<=1&&s.pinch_off>=0&&s.pinch_on<=1&&s.pinch_on-s.pinch_off>=.1-1e-9&&Number.isInteger(s.drag_delay_ms)&&s.drag_delay_ms>=150&&s.drag_delay_ms<=2000;
+  }
+  function labels() {$s('timeout-value').textContent=$s('timeout').value+' мс';$s('softness-value').textContent=$s('softness').value+'%';$s('drag-value').textContent=$s('drag').value+' мс';$s('pinch-on-value').textContent=$s('pinch-on').value+'%';$s('pinch-off-value').textContent=$s('pinch-off').value+'%';}
+  function fill(s) {$s('timeout').value=s.timeout_ms;for(const k of ['left','top','right','bottom'])$s(k).value=String(s[k]);$s('softness').value=Math.round((1-s.smoothing)*100);$s('mirror').checked=s.mirror;$s('drag').value=s.drag_delay_ms;$s('pinch-on').value=Math.round(s.pinch_on*100);$s('pinch-off').value=Math.round(s.pinch_off*100);labels();}
+  for(const k of ['left','top','right','bottom','softness','mirror','drag','pinch-on','pinch-off','timeout'])$s(k).addEventListener('input',()=>{dirty=true;awaiting=null;labels();message('Есть изменения. Для применения нажмите кнопку.');});
+  function buttons() {
+    $s('apply').disabled=busy||!!calibration||!loaded;
+    $s('calibrate').disabled=busy||!!calibration||!loaded;
+    $s('cancel').hidden=!calibration;
+    $s('default').disabled=busy||!!calibration;
+  }
+  $s('default').onclick=()=>{fill(defaults);dirty=true;message('Стандартные значения подготовлены. Нажмите «Применить».');};
+  $s('apply').onclick=async()=>{
+    const settings=read();if(!valid(settings)){message('Проверьте границы и пороги щипка (разница не менее 10%).');return;}
+    busy=true;buttons();
+    try {
+      if(!await sendControl('disarm')){message('Не удалось отключить управление. Настройки не отправлены.');return;}
+      if(!await sendControl('settings',{settings})){message('Не удалось сохранить настройки на плате.');return;}
+      dirty=false;fill(controlState.settings);lastServer=JSON.stringify(controlState.settings);awaiting=controlState.generation;
+      message('Сохранено на плате. Ожидаем подтверждение клиента…');
+    }finally{busy=false;buttons();}
+  };
+  const quantile=(a,p)=>{const s=[...a].sort((a,b)=>a-b);return s[Math.floor((s.length-1)*p)];};
+  $s('calibrate').onclick=async()=>{
+    if(!running||!showHands){message('Включите камеру и отображение кистей.');return;}
+    if(!controlState||latestHands.filter(h=>h.side===controlState.leading).length!==1){message('Покажите выбранную ведущую кисть целиком.');return;}
+    busy=true;buttons();
+    try {if(!await sendControl('disarm'))return;calibration={start:performance.now(),side:controlState.leading,sequence:null,x:[],y:[]};$s('show-bounds').checked=true;message('Сбор начат: проведите ладонью по краям удобной области.');}
+    finally{busy=false;buttons();}
+  };
+  $s('cancel').onclick=()=>{calibration=null;buttons();message('Сбор отменён. Сохранённые настройки не изменены.');};
+  window.drawCalibrationBounds=ctx=>{
+    if(!$s('show-bounds').checked)return;const s=read();if(!valid(s))return;
+    ctx.save();ctx.strokeStyle='#ffc46b';ctx.lineWidth=2;ctx.setLineDash([8,5]);ctx.strokeRect(s.left*640,s.top*480,(s.right-s.left)*640,(s.bottom-s.top)*480);ctx.restore();
+  };
+  setInterval(()=>{
+    if(controlState?.settings){const key=JSON.stringify(controlState.settings);if(!loaded||(!dirty&&!calibration&&key!==lastServer)){fill(controlState.settings);lastServer=key;loaded=true;if(awaiting===null)message('Настройки платы загружены.');}}
+    if(awaiting!==null&&controlState?.client_connected&&controlState.client_generation===awaiting){awaiting=null;message('Настройки применены клиентом. Управление выключено.');}
+    if(calibration){
+      const c=calibration;if(!running||!showHands||controlState?.leading!==c.side||controlState?.requested){calibration=null;message('Сбор остановлен: режим управления изменился.');buttons();return;}
+      const hands=latestHands.filter(h=>h.side===c.side&&h.confidence>=.6);
+      if(lastDrawSequence!==c.sequence){c.sequence=lastDrawSequence;if(hands.length===1){c.x.push(hands[0].x);c.y.push(hands[0].y);}}
+      const left=8-(performance.now()-c.start)/1000;
+      if(left>0)message('Двигайте ладонь по краям: '+Math.ceil(left)+' с · образцов '+c.x.length);
+      else {
+        calibration=null;
+        if(c.x.length<20){message('Мало свежих образцов. Покажите кисть и повторите.');buttons();return;}
+        const draft={...read(),left:quantile(c.x,.02),right:quantile(c.x,.98),top:quantile(c.y,.02),bottom:quantile(c.y,.98)};
+        if(!valid(draft)){message('Область слишком узкая. Повторите с движениями по обеим осям.');buttons();return;}
+        fill(draft);dirty=true;message('Область собрана. Проверьте границы и нажмите «Применить».');
+      }
+    }
+    buttons();
+  },100);
+})();
+
+</script><script>
+// Visual-only pinch trainer; never sends mouse or control events.
+(() => {
+ const get=id=>document.getElementById(id);
+ let phase='lost',started=0,lastSequence=null,lastChange=0,count=0,ready=false;
+ function update() {
+  const now=performance.now();
+  const valid=running&&showHands&&controlState&&latestHands.filter(h=>h.side===controlState.leading&&h.confidence>=.6&&Number.isFinite(h.pinch));
+  const hand=valid&&valid.length===1?valid[0]:null;
+  if(lastSequence!==lastDrawSequence){lastSequence=lastDrawSequence;lastChange=now;}
+  const fresh=hand&&now-lastChange<350;
+  let text='Покажи выбранную руку', detail='Ожидание свежих данных';
+  if(!fresh){phase='lost';ready=false;started=0;get('gt-value').textContent='—';get('gt-bar').style.width='0%';get('gt-hold').style.width='0%';}
+  else {
+   const value=Math.max(0,Math.min(1,hand.pinch));get('gt-value').textContent=Math.round(value*100)+'%';get('gt-bar').style.width=Math.round(value*100)+'%';
+   const on=Number(get('gt-on').value)/100,off=Number(get('gt-off').value)/100;
+   if(off>=on){phase='lost';ready=false;started=0;text='Проверь пороги';detail='Отпускание должно быть ниже нажатия';get('gt-hold').style.width='0%';}
+   else {
+    if(phase==='lost'){phase='open';ready=false;started=0;}
+    if(phase==='open'&&value<=off)ready=true;
+    if(phase==='open'&&ready&&value>=on){phase='pinched';started=now;count++;get('gt-count').textContent=String(count);}
+    if(phase==='pinched'&&value<=off){phase='open';started=0;ready=true;}
+    const delay=controlState.settings?.drag_delay_ms||700,hold=phase==='pinched'?Math.min(1,(now-started)/delay):0;
+    get('gt-hold').style.width=Math.round(hold*100)+'%';
+    if(phase==='pinched'){text=hold>=1?'Удержание: можно перетаскивать':'Щипок';detail=hold>=1?'Разожми пальцы, чтобы отпустить':'Удерживай ещё '+Math.max(0,Math.ceil(delay-(now-started)))+' мс';}
+    else {text=ready?'Готов к щипку':'Разожми пальцы';detail='Нажатие ≥ '+Math.round(on*100)+'% · отпускание ≤ '+Math.round(off*100)+'%';}
+   }
+  }
+  get('gt-state').textContent=text;get('gt-detail').textContent=detail;
+ }
+ get('gt-reset').onclick=()=>{count=0;get('gt-count').textContent='0';phase='lost';ready=false;started=0;};
+ setInterval(update,50);update();
+})();
+
+</script></body></html>

@@ -1,0 +1,33 @@
+<section class="panel playground" aria-labelledby="pg-title">
+ <div class="pg-toolbar"><div><strong id="pg-title">Рабочий стол</strong><p>Перемещай объекты по всему экрану</p></div>
+  <div class="pg-scores"><span>Щелчки <b id="pg-clicks">0</b></span><span>Двойные <b id="pg-doubles">0</b></span><span>Переносы <b id="pg-drops">0</b></span></div>
+  <div class="actions"><button id="pg-controls" type="button" aria-expanded="false">Камера и управление</button><button id="pg-fullscreen" type="button">На весь экран</button><button id="pg-reset" type="button">Сбросить</button></div>
+ </div>
+ <div id="pg-arena" aria-label="Рабочий стол для свободного перемещения объектов">
+  <div id="pg-zone-green" class="pg-zone green">Зелёная зона<br><small>Перетащи сюда заметку</small></div><div id="pg-zone-blue" class="pg-zone blue">Синяя зона<br><small>Перетащи сюда карточку</small></div>
+  <button type="button" class="pg-card green" data-x=".03" data-y=".08" data-target="pg-zone-green" aria-label="Зелёная заметка: перетащить"><strong>Заметка</strong><span>Возьми и перенеси</span></button>
+  <button type="button" class="pg-card blue" data-x=".28" data-y=".12" data-target="pg-zone-blue" aria-label="Синяя карточка: перетащить"><strong>Карточка</strong><span>В любой угол экрана</span></button>
+  <button type="button" class="pg-card amber" data-x=".55" data-y=".6" aria-label="Жёлтый блок: перетащить"><strong>Свободный блок</strong><span>Можно оставить где угодно</span></button>
+  <section class="pg-card pg-window" data-x=".58" data-y=".06" tabindex="0" aria-label="Окно с кнопками: перетащить за заголовок">
+   <div class="pg-window-title" data-drag-handle tabindex="0" role="button" aria-label="Переместить окно с кнопками"><span>Окно с кнопками</span><span aria-hidden="true">⠿</span></div>
+   <div class="pg-window-body"><p class="muted">Три размера цели. Проверь точность.</p><div class="pg-targets"><button type="button" class="pg-target large" data-pg-click="большая цель" aria-label="Большая цель">●</button><button type="button" class="pg-target medium" data-pg-click="средняя цель" aria-label="Средняя цель">●</button><button type="button" class="pg-target small" data-pg-click="маленькая цель" aria-label="Маленькая цель">●</button></div><div class="pg-buttons"><button id="pg-double" type="button">Двойной щелчок</button><button id="pg-switch" type="button" aria-pressed="false">Выключено</button></div></div>
+  </section>
+  <section class="pg-card pg-window" data-x=".12" data-y=".68" tabindex="0" aria-label="Окно с ползунком: перетащить за заголовок">
+   <div class="pg-window-title" data-drag-handle tabindex="0" role="button" aria-label="Переместить окно с ползунком"><span>Ползунок и прокрутка</span><span aria-hidden="true">⠿</span></div>
+   <div class="pg-window-body"><label class="pg-slider-label" for="pg-range">Значение <output id="pg-range-value" for="pg-range">50</output></label><input id="pg-range" type="range" min="0" max="100" value="50"><div class="pg-scroll-label">Прокрутка <b id="pg-scroll-value">0%</b></div><div id="pg-scroll" tabindex="0" aria-label="Тест прокрутки"></div></div>
+  </section>
+<section class="pg-card pg-window gesture-trainer" data-x=".78" data-y=".65" tabindex="0" aria-label="Тренажёр щипка: перетащить за заголовок">
+ <div class="pg-window-title" data-drag-handle tabindex="0" role="button" aria-label="Переместить тренажёр щипка"><span>Тренажёр щипка</span><span aria-hidden="true">⠿</span></div>
+ <div class="pg-window-body">
+  <div class="gt-header"><strong id="gt-state">Ожидание руки</strong><b id="gt-value">—</b></div>
+  <div class="gt-meter" aria-hidden="true"><div id="gt-bar"></div></div>
+  <p id="gt-detail" class="muted">Покажи ведущую кисть</p>
+  <div class="gt-hold-label">Удержание до переноса</div><div class="gt-hold" aria-hidden="true"><div id="gt-hold"></div></div>
+  <div class="gt-controls"><label>Нажатие ≥ <input id="gt-on" type="number" min="1" max="100" value="75"> %</label><label>Отпускание ≤ <input id="gt-off" type="number" min="0" max="99" value="45"> %</label></div>
+  <div class="gt-footer"><span>Щипки: <b id="gt-count">0</b></span><button id="gt-reset" type="button">Сбросить</button></div>
+  <p class="gt-note">Это тренировка по данным модели, не состояние системной кнопки. Пороги здесь меняют только индикатор.</p>
+ </div>
+</section>
+ </div>
+ <div class="pg-bottom"><p id="pg-status" role="status" aria-live="polite"></p><span>Удерживай щипок для переноса · Esc — отмена</span></div>
+</section>

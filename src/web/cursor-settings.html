@@ -1,0 +1,15 @@
+<div class="control cursor-settings">
+ <strong>Настройка курсора</strong><p>Применение отключит управление. Включите его снова после проверки.</p>
+ <label for="cs-softness">Плавность <output id="cs-softness-value">75%</output></label><input id="cs-softness" type="range" min="0" max="95" value="75"><p>Выше — спокойнее, ниже — быстрее отклик.</p>
+ <label for="cs-drag">Удержание до перетаскивания <output id="cs-drag-value">700 мс</output></label><input id="cs-drag" type="range" min="150" max="2000" step="50" value="700">
+ <label for="cs-pinch-on">Щипок: нажатие <output id="cs-pinch-on-value">75%</output></label><input id="cs-pinch-on" type="range" min="10" max="100" value="75">
+ <label for="cs-pinch-off">Щипок: отпускание <output id="cs-pinch-off-value">45%</output></label><input id="cs-pinch-off" type="range" min="0" max="90" value="45"><p>Разница между порогами — не менее 10%. Настройте сначала в тренажёре.</p>
+ <label for="cs-timeout">Отключение без свежих данных <output id="cs-timeout-value">500 мс</output></label><input id="cs-timeout" type="range" min="200" max="2000" step="50" value="500"><p>При превышении срока кнопка отпускается, управление нужно включить заново.</p>
+ <label class="cs-check"><input id="cs-mirror" type="checkbox" checked> Зеркальное движение</label>
+ <details><summary>Рабочая область камеры</summary><p>Это координаты центра ладони в кадре, от 0 до 1.</p><div class="cs-bounds"><label>Лево<input id="cs-left" type="number" min="0" max="1" step=".01" value=".1"></label><label>Верх<input id="cs-top" type="number" min="0" max="1" step=".01" value=".1"></label><label>Право<input id="cs-right" type="number" min="0" max="1" step=".01" value=".9"></label><label>Низ<input id="cs-bottom" type="number" min="0" max="1" step=".01" value=".9"></label></div></details>
+ <label class="cs-check"><input id="cs-show-bounds" type="checkbox"> Показать границы на камере</label>
+ <button id="cs-calibrate" type="button">Собрать область за 8 секунд</button><button id="cs-cancel" type="button" hidden>Отменить сбор</button>
+ <p>Проведите ладонью по краям удобной области: влево, вправо, вверх и вниз. Затем нажмите «Применить».</p>
+ <button id="cs-apply" type="button" class="primary">Применить настройки</button><button id="cs-default" type="button">Стандартные значения</button>
+ <p id="cs-status" role="status" aria-live="polite">Ожидание настроек платы…</p>
+</div>
