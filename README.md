@@ -82,6 +82,38 @@ xychart-beta
 
 First bar: original landmark output; second: trained XY correction. Both were evaluated on the board on the same 512 reserved FreiHAND evaluation crops, including all positive samples. The crops use ground-truth-derived regions; this is a landmark-only measurement, not an end-to-end camera or two-hand result. At a presence threshold of 0.5, both variants missed 14 of 512 positive crops. The measured correction does not change that presence output. Source crops and model weights are not distributed here.
 
+### Fine-tuning the landmark backbone
+
+The experimental model reduced mean fingertip error by **5.2%** on the same 512 FreiHAND crops. The largest gain was at the thumb. Across all 21 landmarks, mean error increased from 10.30 to 10.57 px. The deployed model remains unchanged.
+
+```mermaid
+xychart-beta
+    title "Reduction in mean fingertip error after fine-tuning"
+    x-axis ["Thumb", "Index", "Middle", "Ring", "Little"]
+    y-axis "Pixels saved per tip" 0 --> 1.8
+    bar [1.598, 0.285, 0.338, 0.458, 0.92]
+```
+
+Each bar subtracts the candidate's mean error from the deployed model's corrected output. Errors include visible points on missed hands. The 95th percentile across visible fingertip errors fell from 51.38 to 45.44 px in the 224×224 crops.
+
+```mermaid
+xychart-beta
+    title "Missed hands on 512 FreiHAND crops"
+    x-axis ["Deployed at 0.5", "Tuned at 0.5", "Deployed at 0.9", "Tuned at 0.9"]
+    y-axis "Missed crops" 0 --> 70
+    bar [14, 4, 66, 8]
+```
+
+A miss means the presence score fell below the stated threshold. All 512 crops contain a hand. On a separate internal set, five samples shared training groups and were excluded.
+
+| Internal set · threshold 0.5 | Deployed | Fine-tuned |
+| --- | ---: | ---: |
+| Missed hands out of 603 | 32 | 4 |
+| Background crops accepted out of 64 | 1 | 0 |
+| Mean fingertip error (px) | 14.84 | 13.75 |
+
+The models disagreed on handedness for 33 of 512 FreiHAND crops and 22 of 603 internal hand crops. These counts measure disagreement. Camera replay is still needed to assess identity switches, jitter and tracking during rotation.
+
 ### Crop-size experiment
 
 ```mermaid
