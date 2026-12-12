@@ -4,6 +4,11 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 web = root / "src/web"
 s = (web / "vision-shell.html").read_text(encoding="utf-8")
+for name in ("vision-shell-1.css", "vision-shell-1.js", "vision-shell-2.js", "vision-shell-3.js", "vision-shell-4.js"):
+    tag = "style" if name.endswith(".css") else "script"
+    placeholder = f"<!-- INLINE:{name} -->"
+    assert s.count(placeholder) == 1
+    s = s.replace(placeholder, f"<{tag}>" + (web / name).read_text(encoding="utf-8") + f"</{tag}>", 1)
 selector = '<script>document.documentElement.dataset.view=new URLSearchParams(location.search).get("view")==="playground"?"playground":"monitor";</script>'
 s = s.replace(
     "</head>",
